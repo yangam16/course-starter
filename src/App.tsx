@@ -54,15 +54,24 @@ const projects = [
 export default function App() {
   return (
     <>
-      <header className="hero">
-        <h1 className="hero__name">王洋</h1>
-        <a className="hero__action" href="#projects">
-          查看项目
-        </a>
-      </header>
+      <nav className="sidebar" aria-label="页面导航">
+        <ul className="sidebar__list">
+          <li><a href="#intro">基本信息</a></li>
+          <li><a href="#education">教育经历</a></li>
+          <li><a href="#experience">工作经历</a></li>
+          <li><a href="#projects">项目</a></li>
+        </ul>
+      </nav>
 
-      <main className="profile">
-        <section className="profile-section" aria-labelledby="education-title">
+      <main className="page">
+        <header className="hero" id="intro">
+          <h1 className="hero__name">王洋</h1>
+          <a className="hero__action" href="#projects">
+            查看项目
+          </a>
+        </header>
+
+        <section className="profile-section" id="education" aria-labelledby="education-title">
           <h2 className="profile-section__title" id="education-title">
             教育
           </h2>
@@ -81,7 +90,7 @@ export default function App() {
           </ul>
         </section>
 
-        <section className="profile-section" aria-labelledby="experience-title">
+        <section className="profile-section" id="experience" aria-labelledby="experience-title">
           <h2 className="profile-section__title" id="experience-title">
             工作经历
           </h2>
@@ -113,6 +122,10 @@ export default function App() {
           </ul>
         </section>
       </main>
+
+      <footer className="page-footer">
+        风格参考：<a href="https://html5up.net/uploads/demos/hyperspace/">Hyperspace by HTML5 UP</a>
+      </footer>
     </>
   )
 }
