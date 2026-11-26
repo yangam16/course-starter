@@ -30,13 +30,16 @@ body {
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   justify-items: center;
-  gap: 48px;
 }
 
 .hero,
-.projects {
+.profile {
   width: min(100%, 860px);
   margin-inline: auto;
+}
+
+.hero {
+  margin-bottom: 48px;
 }
 
 #root {
@@ -50,15 +53,9 @@ body {
   letter-spacing: -0.025em;
 }
 
-.hero__intro {
-  margin: 24px 0 36px;
-  color: #626c65;
-  font-size: 19px;
-  line-height: 1.8;
-}
-
 .hero__action {
   display: inline-block;
+  margin-top: 24px;
   padding: 12px 24px;
   border: 1px solid #17664e;
   border-radius: 999px;
@@ -80,18 +77,23 @@ body {
   outline-offset: 3px;
 }
 
-.projects {
+.profile {
+  display: grid;
+  gap: 40px;
+}
+
+.profile-section {
   padding-top: 40px;
   border-top: 1px solid #d5dcd3;
   scroll-margin-top: 32px;
 }
 
-.projects__title {
+.profile-section__title {
   margin: 0 0 20px;
-  font-size: 18px;
+  font-size: 22px;
 }
 
-.projects__list {
+.profile-section__list {
   display: grid;
   gap: 16px;
   margin: 0;
@@ -99,22 +101,45 @@ body {
   list-style: none;
 }
 
-.project-card {
+.entry {
+  display: grid;
+  gap: 8px;
   padding: 28px;
   border: 1px solid #d5dcd3;
   border-radius: 16px;
   background: #fffdf8;
 }
 
-.project-card__name {
-  margin: 0 0 10px;
+.entry__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+
+.entry__title {
+  margin: 0;
   font-size: 20px;
 }
 
-.project-card__description {
+.entry__detail,
+.entry__date,
+.entry__description {
   margin: 0;
+}
+
+.entry__detail,
+.entry__date {
   color: #626c65;
-  font-size: 16px;
+}
+
+.entry__date {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.entry__description {
   line-height: 1.8;
 }
 
@@ -123,7 +148,7 @@ body {
     padding: 40px 20px;
   }
 
-  .project-card {
+  .entry {
     padding: 24px;
   }
 }
